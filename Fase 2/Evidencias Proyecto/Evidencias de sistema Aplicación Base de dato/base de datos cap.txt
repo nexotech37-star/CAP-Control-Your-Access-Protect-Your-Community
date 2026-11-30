@@ -1,0 +1,319 @@
+CREATE SCHEMA "public";
+CREATE ROLE "cloud_admin" WITH SUPERUSER CREATEDB CREATEROLE LOGIN REPLICATION BYPASSRLS;
+CREATE ROLE "neon_service" WITH CREATEDB CREATEROLE LOGIN REPLICATION BYPASSRLS;
+CREATE ROLE "neon_superuser" WITH CREATEDB CREATEROLE REPLICATION BYPASSRLS;
+CREATE ROLE "neondb_owner" WITH CREATEDB CREATEROLE LOGIN REPLICATION BYPASSRLS;
+CREATE ROLE "pg_checkpoint";
+CREATE ROLE "pg_create_subscription";
+CREATE ROLE "pg_database_owner";
+CREATE ROLE "pg_execute_server_program";
+CREATE ROLE "pg_maintain";
+CREATE ROLE "pg_monitor";
+CREATE ROLE "pg_read_all_data";
+CREATE ROLE "pg_read_all_settings";
+CREATE ROLE "pg_read_all_stats";
+CREATE ROLE "pg_read_server_files";
+CREATE ROLE "pg_signal_autovacuum_worker";
+CREATE ROLE "pg_signal_backend";
+CREATE ROLE "pg_stat_scan_tables";
+CREATE ROLE "pg_use_reserved_connections";
+CREATE ROLE "pg_write_all_data";
+CREATE ROLE "pg_write_server_files";
+GRANT TRIGGER ON "consultas_patentes" TO "neondb_owner" WITH GRANT OPTION;
+GRANT INSERT ON "consultas_patentes" TO "neondb_owner" WITH GRANT OPTION;
+GRANT REFERENCES ON "consultas_patentes" TO "neondb_owner" WITH GRANT OPTION;
+GRANT TRUNCATE ON "consultas_patentes" TO "neondb_owner" WITH GRANT OPTION;
+GRANT DELETE ON "consultas_patentes" TO "neondb_owner" WITH GRANT OPTION;
+GRANT UPDATE ON "consultas_patentes" TO "neondb_owner" WITH GRANT OPTION;
+GRANT SELECT ON "consultas_patentes" TO "neondb_owner" WITH GRANT OPTION;
+GRANT UPDATE ON "dispositivos" TO "neondb_owner" WITH GRANT OPTION;
+GRANT INSERT ON "dispositivos" TO "neondb_owner" WITH GRANT OPTION;
+GRANT TRIGGER ON "dispositivos" TO "neondb_owner" WITH GRANT OPTION;
+GRANT REFERENCES ON "dispositivos" TO "neondb_owner" WITH GRANT OPTION;
+GRANT TRUNCATE ON "dispositivos" TO "neondb_owner" WITH GRANT OPTION;
+GRANT DELETE ON "dispositivos" TO "neondb_owner" WITH GRANT OPTION;
+GRANT SELECT ON "dispositivos" TO "neondb_owner" WITH GRANT OPTION;
+GRANT SELECT ON "eventos_acceso" TO "neondb_owner" WITH GRANT OPTION;
+GRANT TRIGGER ON "eventos_acceso" TO "neondb_owner" WITH GRANT OPTION;
+GRANT REFERENCES ON "eventos_acceso" TO "neondb_owner" WITH GRANT OPTION;
+GRANT TRUNCATE ON "eventos_acceso" TO "neondb_owner" WITH GRANT OPTION;
+GRANT DELETE ON "eventos_acceso" TO "neondb_owner" WITH GRANT OPTION;
+GRANT UPDATE ON "eventos_acceso" TO "neondb_owner" WITH GRANT OPTION;
+GRANT INSERT ON "eventos_acceso" TO "neondb_owner" WITH GRANT OPTION;
+GRANT INSERT ON "evidencias" TO "neondb_owner" WITH GRANT OPTION;
+GRANT SELECT ON "evidencias" TO "neondb_owner" WITH GRANT OPTION;
+GRANT UPDATE ON "evidencias" TO "neondb_owner" WITH GRANT OPTION;
+GRANT DELETE ON "evidencias" TO "neondb_owner" WITH GRANT OPTION;
+GRANT TRUNCATE ON "evidencias" TO "neondb_owner" WITH GRANT OPTION;
+GRANT REFERENCES ON "evidencias" TO "neondb_owner" WITH GRANT OPTION;
+GRANT TRIGGER ON "evidencias" TO "neondb_owner" WITH GRANT OPTION;
+GRANT TRIGGER ON "invitaciones" TO "neondb_owner" WITH GRANT OPTION;
+GRANT INSERT ON "invitaciones" TO "neondb_owner" WITH GRANT OPTION;
+GRANT SELECT ON "invitaciones" TO "neondb_owner" WITH GRANT OPTION;
+GRANT UPDATE ON "invitaciones" TO "neondb_owner" WITH GRANT OPTION;
+GRANT DELETE ON "invitaciones" TO "neondb_owner" WITH GRANT OPTION;
+GRANT TRUNCATE ON "invitaciones" TO "neondb_owner" WITH GRANT OPTION;
+GRANT REFERENCES ON "invitaciones" TO "neondb_owner" WITH GRANT OPTION;
+GRANT SELECT ON "invitados_invitacion" TO "neondb_owner" WITH GRANT OPTION;
+GRANT INSERT ON "invitados_invitacion" TO "neondb_owner" WITH GRANT OPTION;
+GRANT DELETE ON "invitados_invitacion" TO "neondb_owner" WITH GRANT OPTION;
+GRANT TRUNCATE ON "invitados_invitacion" TO "neondb_owner" WITH GRANT OPTION;
+GRANT REFERENCES ON "invitados_invitacion" TO "neondb_owner" WITH GRANT OPTION;
+GRANT TRIGGER ON "invitados_invitacion" TO "neondb_owner" WITH GRANT OPTION;
+GRANT UPDATE ON "invitados_invitacion" TO "neondb_owner" WITH GRANT OPTION;
+GRANT REFERENCES ON "novedades" TO "neondb_owner" WITH GRANT OPTION;
+GRANT TRIGGER ON "novedades" TO "neondb_owner" WITH GRANT OPTION;
+GRANT INSERT ON "novedades" TO "neondb_owner" WITH GRANT OPTION;
+GRANT SELECT ON "novedades" TO "neondb_owner" WITH GRANT OPTION;
+GRANT UPDATE ON "novedades" TO "neondb_owner" WITH GRANT OPTION;
+GRANT DELETE ON "novedades" TO "neondb_owner" WITH GRANT OPTION;
+GRANT TRUNCATE ON "novedades" TO "neondb_owner" WITH GRANT OPTION;
+GRANT SELECT ON "novedades_seguimiento" TO "neondb_owner" WITH GRANT OPTION;
+GRANT INSERT ON "novedades_seguimiento" TO "neondb_owner" WITH GRANT OPTION;
+GRANT UPDATE ON "novedades_seguimiento" TO "neondb_owner" WITH GRANT OPTION;
+GRANT DELETE ON "novedades_seguimiento" TO "neondb_owner" WITH GRANT OPTION;
+GRANT TRUNCATE ON "novedades_seguimiento" TO "neondb_owner" WITH GRANT OPTION;
+GRANT REFERENCES ON "novedades_seguimiento" TO "neondb_owner" WITH GRANT OPTION;
+GRANT TRIGGER ON "novedades_seguimiento" TO "neondb_owner" WITH GRANT OPTION;
+GRANT SELECT ON "observaciones_acceso" TO "neondb_owner" WITH GRANT OPTION;
+GRANT INSERT ON "observaciones_acceso" TO "neondb_owner" WITH GRANT OPTION;
+GRANT UPDATE ON "observaciones_acceso" TO "neondb_owner" WITH GRANT OPTION;
+GRANT DELETE ON "observaciones_acceso" TO "neondb_owner" WITH GRANT OPTION;
+GRANT TRUNCATE ON "observaciones_acceso" TO "neondb_owner" WITH GRANT OPTION;
+GRANT REFERENCES ON "observaciones_acceso" TO "neondb_owner" WITH GRANT OPTION;
+GRANT TRIGGER ON "observaciones_acceso" TO "neondb_owner" WITH GRANT OPTION;
+GRANT SELECT ON "ordenes_apertura" TO "neondb_owner" WITH GRANT OPTION;
+GRANT INSERT ON "ordenes_apertura" TO "neondb_owner" WITH GRANT OPTION;
+GRANT TRIGGER ON "ordenes_apertura" TO "neondb_owner" WITH GRANT OPTION;
+GRANT REFERENCES ON "ordenes_apertura" TO "neondb_owner" WITH GRANT OPTION;
+GRANT TRUNCATE ON "ordenes_apertura" TO "neondb_owner" WITH GRANT OPTION;
+GRANT DELETE ON "ordenes_apertura" TO "neondb_owner" WITH GRANT OPTION;
+GRANT UPDATE ON "ordenes_apertura" TO "neondb_owner" WITH GRANT OPTION;
+GRANT INSERT ON "solicitudes_vehiculo" TO "neondb_owner" WITH GRANT OPTION;
+GRANT SELECT ON "solicitudes_vehiculo" TO "neondb_owner" WITH GRANT OPTION;
+GRANT UPDATE ON "solicitudes_vehiculo" TO "neondb_owner" WITH GRANT OPTION;
+GRANT DELETE ON "solicitudes_vehiculo" TO "neondb_owner" WITH GRANT OPTION;
+GRANT TRUNCATE ON "solicitudes_vehiculo" TO "neondb_owner" WITH GRANT OPTION;
+GRANT REFERENCES ON "solicitudes_vehiculo" TO "neondb_owner" WITH GRANT OPTION;
+GRANT TRIGGER ON "solicitudes_vehiculo" TO "neondb_owner" WITH GRANT OPTION;
+GRANT TRIGGER ON "usuarios" TO "neondb_owner" WITH GRANT OPTION;
+GRANT INSERT ON "usuarios" TO "neondb_owner" WITH GRANT OPTION;
+GRANT REFERENCES ON "usuarios" TO "neondb_owner" WITH GRANT OPTION;
+GRANT TRUNCATE ON "usuarios" TO "neondb_owner" WITH GRANT OPTION;
+GRANT DELETE ON "usuarios" TO "neondb_owner" WITH GRANT OPTION;
+GRANT UPDATE ON "usuarios" TO "neondb_owner" WITH GRANT OPTION;
+GRANT SELECT ON "usuarios" TO "neondb_owner" WITH GRANT OPTION;
+GRANT REFERENCES ON "vehiculos" TO "neondb_owner" WITH GRANT OPTION;
+GRANT INSERT ON "vehiculos" TO "neondb_owner" WITH GRANT OPTION;
+GRANT SELECT ON "vehiculos" TO "neondb_owner" WITH GRANT OPTION;
+GRANT UPDATE ON "vehiculos" TO "neondb_owner" WITH GRANT OPTION;
+GRANT DELETE ON "vehiculos" TO "neondb_owner" WITH GRANT OPTION;
+GRANT TRUNCATE ON "vehiculos" TO "neondb_owner" WITH GRANT OPTION;
+GRANT TRIGGER ON "vehiculos" TO "neondb_owner" WITH GRANT OPTION;
+GRANT SELECT ON "viviendas" TO "neondb_owner" WITH GRANT OPTION;
+GRANT TRIGGER ON "viviendas" TO "neondb_owner" WITH GRANT OPTION;
+GRANT REFERENCES ON "viviendas" TO "neondb_owner" WITH GRANT OPTION;
+GRANT TRUNCATE ON "viviendas" TO "neondb_owner" WITH GRANT OPTION;
+GRANT DELETE ON "viviendas" TO "neondb_owner" WITH GRANT OPTION;
+GRANT UPDATE ON "viviendas" TO "neondb_owner" WITH GRANT OPTION;
+GRANT INSERT ON "viviendas" TO "neondb_owner" WITH GRANT OPTION;
+CREATE TABLE "consultas_patentes" (
+	"id" integer PRIMARY KEY GENERATED BY DEFAULT AS IDENTITY (sequence name "consultas_patentes_id_seq" INCREMENT BY 1 MINVALUE 1 MAXVALUE 2147483647 START WITH 1 CACHE 1),
+	"patente" varchar(10) NOT NULL,
+	"vehiculo_id" integer,
+	"guardia_id" integer NOT NULL,
+	"origen" varchar(20) DEFAULT 'MANUAL' NOT NULL,
+	"resultado" varchar(20) NOT NULL,
+	"fecha_consulta" timestamp DEFAULT now() NOT NULL,
+	CONSTRAINT "ck_consultas_patentes_origen" CHECK (((origen)::text = ANY ((ARRAY['MANUAL'::character varying, 'CAMARA'::character varying])::text[]))),
+	CONSTRAINT "ck_consultas_patentes_resultado" CHECK (((resultado)::text = ANY ((ARRAY['REGISTRADA'::character varying, 'NO_REGISTRADA'::character varying])::text[])))
+);
+CREATE TABLE "dispositivos" (
+	"id" serial PRIMARY KEY,
+	"nombre" varchar(100) NOT NULL,
+	"tipo" varchar(30) NOT NULL,
+	"ubicacion" varchar(100) NOT NULL,
+	"estado" varchar(20) DEFAULT 'ACTIVO' NOT NULL,
+	"ultima_conexion" timestamp,
+	"activo" boolean DEFAULT true NOT NULL
+);
+CREATE TABLE "eventos_acceso" (
+	"id" serial PRIMARY KEY,
+	"tipo_movimiento" varchar(20) NOT NULL,
+	"tipo_acceso" varchar(20) NOT NULL,
+	"medio_acceso" varchar(20) NOT NULL,
+	"resultado" varchar(20) NOT NULL,
+	"usuario_id" integer,
+	"invitacion_id" integer,
+	"vehiculo_id" integer,
+	"dispositivo_id" integer,
+	"guardia_id" integer,
+	"motivo_manual" text,
+	"fecha_hora" timestamp DEFAULT now() NOT NULL,
+	"patente_externa" varchar(10),
+	"vivienda_destino_id" integer,
+	"tipo_visitante" varchar(30)
+);
+CREATE TABLE "evidencias" (
+	"id" serial PRIMARY KEY,
+	"evento_id" integer NOT NULL,
+	"url" text NOT NULL,
+	"fecha_hora" timestamp DEFAULT now() NOT NULL
+);
+CREATE TABLE "invitaciones" (
+	"id" serial PRIMARY KEY,
+	"usuario_id" integer NOT NULL,
+	"vivienda_id" integer NOT NULL,
+	"tipo_invitacion" varchar(20) NOT NULL,
+	"nombre_invitado" varchar(100),
+	"apellido_invitado" varchar(100),
+	"nombre_evento" varchar(150),
+	"codigo_qr" varchar(255) NOT NULL CONSTRAINT "invitaciones_codigo_qr_key" UNIQUE,
+	"inicio" timestamp NOT NULL,
+	"expiracion" timestamp NOT NULL,
+	"usos_maximos" integer DEFAULT 1 NOT NULL,
+	"usos_actuales" integer DEFAULT 0 NOT NULL,
+	"activa" boolean DEFAULT true NOT NULL,
+	"fecha_creacion" timestamp DEFAULT now() NOT NULL,
+	"rut_invitado" varchar(20)
+);
+CREATE TABLE "invitados_invitacion" (
+	"id" serial PRIMARY KEY,
+	"invitacion_id" integer NOT NULL,
+	"nombre" varchar(200) NOT NULL,
+	"apellido" varchar(100),
+	"rut" varchar(20),
+	"ingresado" boolean DEFAULT false NOT NULL,
+	"fecha_ingreso" timestamp,
+	"guardia_id" integer,
+	"evento_id" integer,
+	"fecha_creacion" timestamp DEFAULT now() NOT NULL
+);
+CREATE TABLE "novedades" (
+	"id" integer PRIMARY KEY GENERATED BY DEFAULT AS IDENTITY (sequence name "novedades_id_seq" INCREMENT BY 1 MINVALUE 1 MAXVALUE 2147483647 START WITH 1 CACHE 1),
+	"categoria" varchar(60) NOT NULL,
+	"titulo" varchar(150) NOT NULL,
+	"ubicacion" varchar(150),
+	"descripcion" text NOT NULL,
+	"estado" varchar(20) DEFAULT 'PENDIENTE' NOT NULL,
+	"guardia_id" integer NOT NULL,
+	"fecha_creacion" timestamp DEFAULT now() NOT NULL,
+	CONSTRAINT "ck_novedades_estado" CHECK (((estado)::text = ANY ((ARRAY['PENDIENTE'::character varying, 'EN_PROCESO'::character varying, 'RESUELTO'::character varying])::text[])))
+);
+CREATE TABLE "novedades_seguimiento" (
+	"id" integer PRIMARY KEY GENERATED BY DEFAULT AS IDENTITY (sequence name "novedades_seguimiento_id_seq" INCREMENT BY 1 MINVALUE 1 MAXVALUE 2147483647 START WITH 1 CACHE 1),
+	"novedad_id" integer NOT NULL,
+	"guardia_id" integer NOT NULL,
+	"comentario" text NOT NULL,
+	"estado_anterior" varchar(20) NOT NULL,
+	"estado_nuevo" varchar(20) NOT NULL,
+	"fecha_creacion" timestamp DEFAULT now() NOT NULL,
+	CONSTRAINT "ck_novedades_seguimiento_estado_anterior" CHECK (((estado_anterior)::text = ANY ((ARRAY['PENDIENTE'::character varying, 'EN_PROCESO'::character varying, 'RESUELTO'::character varying])::text[]))),
+	CONSTRAINT "ck_novedades_seguimiento_estado_nuevo" CHECK (((estado_nuevo)::text = ANY ((ARRAY['PENDIENTE'::character varying, 'EN_PROCESO'::character varying, 'RESUELTO'::character varying])::text[])))
+);
+CREATE TABLE "observaciones_acceso" (
+	"id" integer PRIMARY KEY GENERATED BY DEFAULT AS IDENTITY (sequence name "observaciones_acceso_id_seq" INCREMENT BY 1 MINVALUE 1 MAXVALUE 2147483647 START WITH 1 CACHE 1),
+	"evento_id" integer NOT NULL,
+	"guardia_id" integer NOT NULL,
+	"comentario" text NOT NULL,
+	"fecha_creacion" timestamp DEFAULT CURRENT_TIMESTAMP NOT NULL,
+	CONSTRAINT "observaciones_acceso_comentario_check" CHECK ((length(btrim(comentario)) > 0))
+);
+CREATE TABLE "ordenes_apertura" (
+	"id" bigserial PRIMARY KEY,
+	"dispositivo" varchar(50) DEFAULT 'ESP32_WOKWI' NOT NULL,
+	"evento_acceso_id" bigint,
+	"estado" varchar(20) DEFAULT 'PENDIENTE' NOT NULL,
+	"creado_en" timestamp with time zone DEFAULT now() NOT NULL,
+	"expira_en" timestamp with time zone DEFAULT (now() + '00:00:30'::interval) NOT NULL,
+	"ejecutado_en" timestamp with time zone,
+	CONSTRAINT "chk_estado_orden" CHECK (((estado)::text = ANY ((ARRAY['PENDIENTE'::character varying, 'EJECUTADA'::character varying, 'EXPIRADA'::character varying])::text[])))
+);
+CREATE TABLE "solicitudes_vehiculo" (
+	"id" serial PRIMARY KEY,
+	"usuario_id" integer NOT NULL,
+	"vivienda_id" integer NOT NULL,
+	"estado" varchar(20) DEFAULT 'PENDIENTE' NOT NULL,
+	"motivo" text,
+	"fecha_solicitud" timestamp DEFAULT now() NOT NULL,
+	"fecha_respuesta" timestamp,
+	"admin_id" integer,
+	"comentario_admin" text
+);
+CREATE TABLE "usuarios" (
+	"id" serial PRIMARY KEY,
+	"nombre" varchar(100) NOT NULL,
+	"apellido" varchar(100) NOT NULL,
+	"rut" varchar(12) NOT NULL CONSTRAINT "usuarios_rut_key" UNIQUE,
+	"email" varchar(150) NOT NULL CONSTRAINT "usuarios_email_key" UNIQUE,
+	"telefono" varchar(20),
+	"password_hash" text NOT NULL,
+	"rol" varchar(20) NOT NULL,
+	"activo" boolean DEFAULT true NOT NULL,
+	"fecha_creacion" timestamp DEFAULT now() NOT NULL,
+	"codigo_qr_personal" varchar(100) CONSTRAINT "usuarios_codigo_qr_personal_key" UNIQUE,
+	"vivienda_id" integer
+);
+CREATE TABLE "vehiculos" (
+	"id" serial PRIMARY KEY,
+	"vivienda_id" integer NOT NULL,
+	"patente" varchar(10) NOT NULL CONSTRAINT "vehiculos_patente_key" UNIQUE,
+	"marca" varchar(50),
+	"modelo" varchar(50),
+	"color" varchar(30),
+	"tipo_vehiculo" varchar(30),
+	"activo" boolean DEFAULT true NOT NULL,
+	"fecha_registro" timestamp DEFAULT now() NOT NULL
+);
+CREATE TABLE "viviendas" (
+	"id" serial PRIMARY KEY,
+	"numero" varchar(20) NOT NULL,
+	"tipo" varchar(30) NOT NULL,
+	"estado" varchar(20) DEFAULT 'ACTIVA' NOT NULL,
+	"usuario_id" integer CONSTRAINT "viviendas_usuario_id_key" UNIQUE
+);
+CREATE UNIQUE INDEX "consultas_patentes_pkey" ON "consultas_patentes" ("id");
+CREATE UNIQUE INDEX "dispositivos_pkey" ON "dispositivos" ("id");
+CREATE UNIQUE INDEX "eventos_acceso_pkey" ON "eventos_acceso" ("id");
+CREATE UNIQUE INDEX "evidencias_pkey" ON "evidencias" ("id");
+CREATE UNIQUE INDEX "invitaciones_codigo_qr_key" ON "invitaciones" ("codigo_qr");
+CREATE UNIQUE INDEX "invitaciones_pkey" ON "invitaciones" ("id");
+CREATE UNIQUE INDEX "invitados_invitacion_pkey" ON "invitados_invitacion" ("id");
+CREATE UNIQUE INDEX "novedades_pkey" ON "novedades" ("id");
+CREATE UNIQUE INDEX "novedades_seguimiento_pkey" ON "novedades_seguimiento" ("id");
+CREATE UNIQUE INDEX "observaciones_acceso_pkey" ON "observaciones_acceso" ("id");
+CREATE INDEX "idx_ordenes_apertura_pendientes" ON "ordenes_apertura" ("dispositivo","estado","creado_en");
+CREATE UNIQUE INDEX "ordenes_apertura_pkey" ON "ordenes_apertura" ("id");
+CREATE UNIQUE INDEX "solicitudes_vehiculo_pkey" ON "solicitudes_vehiculo" ("id");
+CREATE UNIQUE INDEX "usuarios_codigo_qr_personal_key" ON "usuarios" ("codigo_qr_personal");
+CREATE UNIQUE INDEX "usuarios_email_key" ON "usuarios" ("email");
+CREATE UNIQUE INDEX "usuarios_pkey" ON "usuarios" ("id");
+CREATE UNIQUE INDEX "usuarios_rut_key" ON "usuarios" ("rut");
+CREATE UNIQUE INDEX "vehiculos_patente_key" ON "vehiculos" ("patente");
+CREATE UNIQUE INDEX "vehiculos_pkey" ON "vehiculos" ("id");
+CREATE UNIQUE INDEX "ux_viviendas_tipo_numero" ON "viviendas" ("upper(TRIM(BOTH FROM tipo))","upper(TRIM(BOTH FROM numero))");
+CREATE UNIQUE INDEX "viviendas_pkey" ON "viviendas" ("id");
+CREATE UNIQUE INDEX "viviendas_usuario_id_key" ON "viviendas" ("usuario_id");
+ALTER TABLE "consultas_patentes" ADD CONSTRAINT "fk_consultas_patentes_guardia" FOREIGN KEY ("guardia_id") REFERENCES "usuarios"("id");
+ALTER TABLE "consultas_patentes" ADD CONSTRAINT "fk_consultas_patentes_vehiculo" FOREIGN KEY ("vehiculo_id") REFERENCES "vehiculos"("id");
+ALTER TABLE "eventos_acceso" ADD CONSTRAINT "eventos_acceso_dispositivo_id_fkey" FOREIGN KEY ("dispositivo_id") REFERENCES "dispositivos"("id");
+ALTER TABLE "eventos_acceso" ADD CONSTRAINT "eventos_acceso_guardia_id_fkey" FOREIGN KEY ("guardia_id") REFERENCES "usuarios"("id");
+ALTER TABLE "eventos_acceso" ADD CONSTRAINT "eventos_acceso_invitacion_id_fkey" FOREIGN KEY ("invitacion_id") REFERENCES "invitaciones"("id");
+ALTER TABLE "eventos_acceso" ADD CONSTRAINT "eventos_acceso_usuario_id_fkey" FOREIGN KEY ("usuario_id") REFERENCES "usuarios"("id");
+ALTER TABLE "eventos_acceso" ADD CONSTRAINT "eventos_acceso_vehiculo_id_fkey" FOREIGN KEY ("vehiculo_id") REFERENCES "vehiculos"("id");
+ALTER TABLE "evidencias" ADD CONSTRAINT "evidencias_evento_id_fkey" FOREIGN KEY ("evento_id") REFERENCES "eventos_acceso"("id") ON DELETE CASCADE;
+ALTER TABLE "invitaciones" ADD CONSTRAINT "invitaciones_usuario_id_fkey" FOREIGN KEY ("usuario_id") REFERENCES "usuarios"("id");
+ALTER TABLE "invitaciones" ADD CONSTRAINT "invitaciones_vivienda_id_fkey" FOREIGN KEY ("vivienda_id") REFERENCES "viviendas"("id");
+ALTER TABLE "invitados_invitacion" ADD CONSTRAINT "invitados_invitacion_evento_id_fkey" FOREIGN KEY ("evento_id") REFERENCES "eventos_acceso"("id");
+ALTER TABLE "invitados_invitacion" ADD CONSTRAINT "invitados_invitacion_guardia_id_fkey" FOREIGN KEY ("guardia_id") REFERENCES "usuarios"("id");
+ALTER TABLE "invitados_invitacion" ADD CONSTRAINT "invitados_invitacion_invitacion_id_fkey" FOREIGN KEY ("invitacion_id") REFERENCES "invitaciones"("id") ON DELETE CASCADE;
+ALTER TABLE "novedades" ADD CONSTRAINT "fk_novedades_guardia" FOREIGN KEY ("guardia_id") REFERENCES "usuarios"("id");
+ALTER TABLE "novedades_seguimiento" ADD CONSTRAINT "fk_novedades_seguimiento_guardia" FOREIGN KEY ("guardia_id") REFERENCES "usuarios"("id");
+ALTER TABLE "novedades_seguimiento" ADD CONSTRAINT "fk_novedades_seguimiento_novedad" FOREIGN KEY ("novedad_id") REFERENCES "novedades"("id");
+ALTER TABLE "observaciones_acceso" ADD CONSTRAINT "fk_observaciones_acceso_evento" FOREIGN KEY ("evento_id") REFERENCES "eventos_acceso"("id");
+ALTER TABLE "observaciones_acceso" ADD CONSTRAINT "fk_observaciones_acceso_guardia" FOREIGN KEY ("guardia_id") REFERENCES "usuarios"("id");
+ALTER TABLE "solicitudes_vehiculo" ADD CONSTRAINT "solicitudes_vehiculo_admin_id_fkey" FOREIGN KEY ("admin_id") REFERENCES "usuarios"("id");
+ALTER TABLE "solicitudes_vehiculo" ADD CONSTRAINT "solicitudes_vehiculo_usuario_id_fkey" FOREIGN KEY ("usuario_id") REFERENCES "usuarios"("id");
+ALTER TABLE "solicitudes_vehiculo" ADD CONSTRAINT "solicitudes_vehiculo_vivienda_id_fkey" FOREIGN KEY ("vivienda_id") REFERENCES "viviendas"("id");
+ALTER TABLE "vehiculos" ADD CONSTRAINT "vehiculos_vivienda_id_fkey" FOREIGN KEY ("vivienda_id") REFERENCES "viviendas"("id");
+ALTER TABLE "viviendas" ADD CONSTRAINT "viviendas_usuario_id_fkey" FOREIGN KEY ("usuario_id") REFERENCES "usuarios"("id");
